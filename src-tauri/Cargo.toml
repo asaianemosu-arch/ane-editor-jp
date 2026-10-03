@@ -1,0 +1,33 @@
+[package]
+name = "ane-editor-jp"
+version = "0.1.0"
+description = "Ane Editor JP - a lightweight text editor for Japanese writing on macOS"
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "ane_editor_jp_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+encoding_rs = "0.8"
+regex = "1"
+ignore = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-text = "22.0.0"
+objc2 = "0.6"

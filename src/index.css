@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+  font-size: 12px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+
+/* 入力中（IME 変換中）と確定後で、かな・記号の幅が変わって表示がゆれないよう、
+   ブラウザの自動の文字組み（カーニング・約物の詰め・和欧文間のアキ・プロポーショナルかな）を切る */
+.monaco-editor .view-lines,
+.monaco-editor .view-line,
+.monaco-editor .view-line span,
+.monaco-editor .inputarea {
+  font-kerning: none !important;
+  text-spacing-trim: space-all !important;
+  text-autospace: no-autospace !important;
+  font-variant-east-asian: normal !important;
+  text-rendering: optimizeSpeed;
+}
+
+/* プルダウンの右端の矢印（macOS のポップアップボタン風）。select は appearance:none にして、この背景を使う */
+.popup-arrow,
+.popup-arrow-sm {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5L5 6.5 8 3.5' fill='none' stroke='%23555' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+}
+.popup-arrow { background-position: right 9px center; }
+.popup-arrow-sm { background-position: right 6px center; background-size: 8px 8px; }
+
+/* ---- 印刷 ---- */
+@media print {
+  html, body { overflow: visible !important; height: auto !important; background: #fff !important; }
+  #root { display: none !important; } /* アプリ本体は印刷しない */
+  .print-portal { position: static !important; display: block !important; background: #fff !important; }
+  .print-portal .no-print { display: none !important; }
+  .print-portal .print-pane { overflow: visible !important; }
+  .print-portal .sheets { zoom: 1 !important; display: block !important; padding: 0 !important; gap: 0 !important; }
+  .print-portal .sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    /* 用紙ぴったりだと端数で空白ページが出ることがあるので、わずかに小さくする */
+    height: calc(var(--sheet-h) - 0.6mm) !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  .print-portal .sheet:last-child { break-after: auto; page-break-after: auto; }
+  @page { margin: 0; }
+}
+
+/* 「/パス:行番号:」の行（Grep結果など）。色と下線は設定で変える */
+.ane-path-link {
+  color: var(--ane-link-color, #0a64e8) !important;
+  text-decoration: var(--ane-link-deco, underline);
+  text-underline-offset: 2px;
+}
