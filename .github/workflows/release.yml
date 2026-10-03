@@ -15,7 +15,7 @@ jobs:
           - os: macos-latest
             args: --target aarch64-apple-darwin --bundles dmg
             rust-target: aarch64-apple-darwin
-          - os: macos-13
+          - os: macos-15-intel
             args: --target x86_64-apple-darwin --bundles dmg
             rust-target: x86_64-apple-darwin
     runs-on: ${{ matrix.os }}
