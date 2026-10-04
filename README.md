@@ -19,6 +19,8 @@
 ## インストール
 
 [Releases](../../releases) から `.dmg` をダウンロードし、`Ane Editor JP` を「アプリケーション」フォルダへドラッグします。
+- aarch64 が Apple Silicon 用、x64 が Intel 用です。
+- Intel で確認済み、Apple Silicon 用は未確認です。
 
 このアプリは Apple の署名・公証を受けていません。ダウンロードしたあと、初回に「壊れている」「開けません」と表示されたときは、ターミナルで次を実行してから開いてください。
 
@@ -41,3 +43,5 @@ Tauri v2 / React / TypeScript / Tailwind CSS v4 / Monaco Editor を使ってい�
 ## ライセンス
 
 [MIT License](LICENSE)
+
+無料ソフトです。ソフトウェアは現状のまま提供され、いかなる保証もありません。作者は、損害の責任を負いません。個別のご連絡や、対応は約束できません。不具合は GitHub の Issuesへ。
