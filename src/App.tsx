@@ -3,6 +3,7 @@ import Editor, { type OnMount } from "@monaco-editor/react";
 import * as monaco from "monaco-editor";
 import { ask, message, open, save } from "@tauri-apps/plugin-dialog";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { listen } from "@tauri-apps/api/event";
 import HardWrapDialog from "./components/HardWrapDialog";
 import PrintDialog from "./components/PrintDialog";
@@ -51,6 +52,8 @@ import {
   cancelGrep,
   readFile,
   writeFile,
+  takePendingFiles,
+  filterFiles,
   type Encoding,
   type Eol,
   type GrepHit,
@@ -1492,6 +1495,52 @@ export default function App() {
     }
     return () => {
       cancelled = true;
+      offs.forEach((f) => f());
+    };
+  }, []);
+
+  // 外から開く: Finder でのダブルクリック（関連付け）・Dock アイコン／ウィンドウへのドロップ。
+  // 起動時の復元確認が済んでから、届いた順に1つずつ既存の openPath で開く（開いた後は通常どおり上書き保存できる）
+  useEffect(() => {
+    const queue: string[] = [];
+    let running = false;
+    let again = false;
+    let disposed = false;
+    const drain = async () => {
+      if (running) {
+        again = true; // 開いている最中に届いた分は、今の処理の最後に拾う
+        return;
+      }
+      running = true;
+      try {
+        while (!disposed && (!recoveryReady.current || !editorRef.current)) await new Promise((r) => setTimeout(r, 100));
+        do {
+          again = false;
+          queue.push(...(await takePendingFiles().catch(() => [] as string[])));
+          while (!disposed && queue.length) await openPathRef.current(queue.shift()!);
+        } while (!disposed && again);
+      } finally {
+        running = false;
+      }
+    };
+    const offs: (() => void)[] = [];
+    const keep = (p: Promise<() => void>) =>
+      p.then((f) => (disposed ? f() : offs.push(f))).catch(() => {}); // Tauri 外（ブラウザ単体）では何もしない
+    keep(listen("open-files", () => void drain()));
+    try {
+      keep(
+        getCurrentWebview().onDragDropEvent(async (e) => {
+          if (e.payload.type !== "drop" || e.payload.paths.length === 0) return;
+          queue.push(...(await filterFiles(e.payload.paths).catch(() => [] as string[])));
+          void drain();
+        }),
+      );
+    } catch {
+      // Tauri 外
+    }
+    void drain(); // 起動前にダブルクリックされた分
+    return () => {
+      disposed = true;
       offs.forEach((f) => f());
     };
   }, []);

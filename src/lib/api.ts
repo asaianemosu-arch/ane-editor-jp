@@ -81,3 +81,8 @@ export const clearRecovery = () => invoke<void>("clear_recovery");
 /** 印刷ダイアログ（OS 標準）を、指定した用紙サイズ（縦向きの mm）・向きで開く */
 export const printPage = (widthMm: number, heightMm: number, landscape: boolean) => invoke<void>("print_page", { widthMm, heightMm, landscape });
 
+
+/** Finder（ダブルクリック・Dock へのドロップ）から届いて、まだ開いていないファイルのパスを取り出す */
+export const takePendingFiles = () => invoke<string[]>("take_pending_files");
+/** パスのうち、通常のファイルだけを返す（フォルダ・存在しないものを除く） */
+export const filterFiles = (paths: string[]) => invoke<string[]>("filter_files", { paths });

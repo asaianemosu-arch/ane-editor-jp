@@ -26,6 +26,23 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "fileAssociations": [
+      {
+        "ext": ["txt", "text"],
+        "name": "テキスト書類",
+        "description": "テキスト書類",
+        "role": "Editor",
+        "rank": "Alternate",
+        "contentTypes": ["public.plain-text"]
+      },
+      {
+        "ext": ["md", "markdown"],
+        "name": "Markdown 書類",
+        "description": "Markdown 書類",
+        "role": "Editor",
+        "rank": "Alternate"
+      }
+    ],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

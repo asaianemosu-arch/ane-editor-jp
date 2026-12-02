@@ -8,6 +8,7 @@ mod grep;
 #[cfg(target_os = "macos")]
 mod lang;
 mod menu;
+mod openfiles;
 mod print;
 mod recovery;
 #[cfg(target_os = "macos")]
@@ -70,11 +71,18 @@ pub fn run() {
             fsutil::list_dir,
             fsutil::get_places,
             grep::grep_files,
-            grep::cancel_grep
+            grep::cancel_grep,
+            openfiles::take_pending_files,
+            openfiles::filter_files
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
         .run(|app, event| {
+            // Finder でのダブルクリック（関連付け）・Dock アイコンへのドロップで届いたファイルを開く
+            #[cfg(any(target_os = "macos", target_os = "ios"))]
+            if let tauri::RunEvent::Opened { urls } = &event {
+                openfiles::queue_urls(app, urls);
+            }
             // ⌘Q・Dock の「終了」などの終了要求は、いったん止めてフロントに未保存の確認をさせる。
             // 確認が済んだら exit_app が ALLOW_EXIT を立てて終了する
             if let tauri::RunEvent::ExitRequested { api, code, .. } = &event {
