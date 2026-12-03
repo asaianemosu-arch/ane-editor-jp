@@ -1,6 +1,6 @@
 [package]
 name = "ane-editor-jp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Ane Editor JP - a lightweight text editor for Japanese writing on macOS"
 license = "MIT"
 edition = "2021"

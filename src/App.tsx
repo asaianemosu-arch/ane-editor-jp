@@ -511,6 +511,8 @@ export default function App() {
     const cur = latest.current.filePath;
     const st = latest.current.settings;
     const curExt = cur && hasExtension(basename(cur)) ? basename(cur).split(".").pop()! : null;
+    // 「すべてのファイル」はその回だけの選択。次回の初期値にはしない（拡張子なしで保存され続けるのを防ぐ）
+    const lastExt = !st.saveExt || st.saveExt === "*" ? "txt" : st.saveExt;
     let dir = cur ? dirname(cur) : st.saveDir;
     if (!dir) dir = (await getPlaces().catch(() => []))[0]?.path ?? "/";
     const r = await new Promise<{ path: string; ext: string; dir: string } | null>((resolve) =>
@@ -518,12 +520,12 @@ export default function App() {
         dir,
         stem: cur ? basename(cur).replace(/\.[^./]*$/, "") : "無題",
         // 開いているファイルの拡張子があればそれを、無ければ前回の選択を初期値にする
-        ext: forceExt ?? curExt ?? st.saveExt,
+        ext: forceExt ?? curExt ?? lastExt,
         resolve,
       }),
     );
     if (!r) return false;
-    patch({ saveDir: r.dir, saveExt: r.ext });
+    patch({ saveDir: r.dir, saveExt: r.ext === "*" ? lastExt : r.ext });
     return saveTo(r.path);
   };
 

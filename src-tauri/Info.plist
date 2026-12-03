@@ -10,5 +10,37 @@
     <string>ja</string>
     <string>en</string>
   </array>
+  <!-- 開ける書類の種類（ファイルの関連付け）。CFBundleTypeIconSystemGenerated で、Finder がアプリのアイコン入りの書類アイコンを作って表示する -->
+  <key>CFBundleDocumentTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeName</key>
+      <string>テキスト書類</string>
+      <key>CFBundleTypeRole</key>
+      <string>Editor</string>
+      <key>LSHandlerRank</key>
+      <string>Alternate</string>
+      <key>LSItemContentTypes</key>
+      <array>
+        <string>public.plain-text</string>
+      </array>
+      <key>CFBundleTypeIconSystemGenerated</key>
+      <integer>1</integer>
+    </dict>
+    <dict>
+      <key>CFBundleTypeName</key>
+      <string>Markdown 書類</string>
+      <key>CFBundleTypeRole</key>
+      <string>Editor</string>
+      <key>LSHandlerRank</key>
+      <string>Alternate</string>
+      <key>LSItemContentTypes</key>
+      <array>
+        <string>net.daringfireball.markdown</string>
+      </array>
+      <key>CFBundleTypeIconSystemGenerated</key>
+      <integer>1</integer>
+    </dict>
+  </array>
 </dict>
 </plist>
