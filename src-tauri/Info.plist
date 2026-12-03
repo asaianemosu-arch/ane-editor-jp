@@ -10,7 +10,7 @@
     <string>ja</string>
     <string>en</string>
   </array>
-  <!-- 開ける書類の種類（ファイルの関連付け）。CFBundleTypeIconSystemGenerated で、Finder がアプリのアイコン入りの書類アイコンを作って表示する -->
+  <!-- 開ける書類の種類（ファイルの関連付け）。書類アイコンは icons/doc.icns（design/make-doc-icon.swift で作成。16〜32px は small 版） -->
   <key>CFBundleDocumentTypes</key>
   <array>
     <dict>
@@ -24,8 +24,8 @@
       <array>
         <string>public.plain-text</string>
       </array>
-      <key>CFBundleTypeIconSystemGenerated</key>
-      <integer>1</integer>
+      <key>CFBundleTypeIconFile</key>
+      <string>doc.icns</string>
     </dict>
     <dict>
       <key>CFBundleTypeName</key>
@@ -38,8 +38,8 @@
       <array>
         <string>net.daringfireball.markdown</string>
       </array>
-      <key>CFBundleTypeIconSystemGenerated</key>
-      <integer>1</integer>
+      <key>CFBundleTypeIconFile</key>
+      <string>doc.icns</string>
     </dict>
   </array>
 </dict>
